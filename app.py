@@ -231,26 +231,19 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     text-align: center;
     padding: 25px 0 5px;
 }
-/* SIDEBAR NAVIGATION — HIGH CONTRAST FIX */
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    color: #EAF2FA !important;
-    opacity: 1 !important;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label p {
+/* HIGH-CONTRAST SIDEBAR NAVIGATION */
+[data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label *,
+[data-testid="stSidebar"] div[role="radiogroup"] label,
+[data-testid="stSidebar"] div[role="radiogroup"] label * {
     color: #EAF2FA !important;
     opacity: 1 !important;
     font-weight: 500 !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] label:hover p {
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover,
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover * {
     color: #42D9E8 !important;
-}
-
-/* Sidebar text visibility */
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #EAF2FA !important;
-    opacity: 1 !important;
 }
 </style>
 """, unsafe_allow_html=True)
