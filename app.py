@@ -5,6 +5,17 @@ import uuid
 import streamlit as st
 import pandas as pd
 
+# Load cloud secrets into environment variables.
+# Locally, existing .env configuration continues to work.
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+
+    if "GEMINI_MODEL" in st.secrets:
+        os.environ["GEMINI_MODEL"] = st.secrets["GEMINI_MODEL"]
+except Exception:
+    pass
+
 from src.alert_engine import generate_alerts
 from src.security_agent import create_security_agent
 
@@ -219,6 +230,27 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     font-size: 11px;
     text-align: center;
     padding: 25px 0 5px;
+}
+/* SIDEBAR NAVIGATION — HIGH CONTRAST FIX */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    color: #EAF2FA !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #EAF2FA !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover p {
+    color: #42D9E8 !important;
+}
+
+/* Sidebar text visibility */
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #EAF2FA !important;
+    opacity: 1 !important;
 }
 </style>
 """, unsafe_allow_html=True)
